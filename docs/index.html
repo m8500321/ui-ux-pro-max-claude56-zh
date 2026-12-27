@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI UX Pro Max × Claude Opus 5.6 前端风格与 Prompt 生成器</title>
+  <meta name="description" content="基于 173K★ MIT 开源项目 ui-ux-pro-max-skill 的中文在线风格选型器：一键生成适配 Claude Opus 5.6 / Sonnet 5.6 的去 AI 味前端设计指令与插件安装命令。">
+  <link rel="canonical" href="https://m8500321.github.io/ui-ux-pro-max-claude56-zh/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UI UX Pro Max Claude 5.6 中文增强版",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Windows, macOS, Linux, Web",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://m8500321.github.io/ui-ux-pro-max-claude56-zh/",
+    "codeRepository": "https://github.com/m8500321/ui-ux-pro-max-claude56-zh",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#faf7f2; --card:#ffffff; --border:#e6dfd3; --text:#1e1b18; --muted:#6b6359; --accent:#c2410c; --ink:#0f172a; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:var(--sans); background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:var(--accent); text-decoration:none; }
+    .wrap { max-width:1020px; margin:0 auto; padding:28px 20px 64px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; border-bottom:1px solid var(--border); padding-bottom:18px; }
+    h1 { margin:6px 0 4px; font-size:clamp(22px,3.2vw,32px); letter-spacing:-0.02em; }
+    .sub { margin:0; color:var(--muted); max-width:660px; font-size:14.5px; }
+    .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#fff1e6; color:var(--accent); border:1px solid #f7c7a8; margin-right:6px; }
+    .btn { cursor:pointer; border:1px solid var(--border); background:#fff; color:var(--text); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; }
+    .btn.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:20px; }
+    @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-weight:600; }
+    select, input, textarea { width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13.5px; background:#fdfbf8; color:var(--text); }
+    textarea { min-height:240px; font-family:var(--mono); font-size:12.5px; line-height:1.5; }
+    .swatch-row { display:flex; gap:8px; margin-top:10px; }
+    .swatch { flex:1; height:32px; border-radius:6px; border:1px solid rgba(0,0,0,.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="pill">基于 ui-ux-pro-max-skill (173K★ MIT)</span>
+        <span class="pill" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe;">Claude Opus 5.6 视觉增强</span>
+        <h1>UI UX Pro Max × Claude 5.6 风格生成器</h1>
+        <p class="sub">告别千篇一律的 AI 紫色模板——挑选行业场景、美学系统与前端技术栈，一键生成高质量 Claude Opus 5.6 / Sonnet 5.6 设计执行指令。</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <a class="btn" href="https://github.com/m8500321/ui-ux-pro-max-claude56-zh" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a class="btn primary" href="https://cchello.com/docs/claude-opus-5-6-sonnet-5-6?utm_source=github_pages&amp;utm_medium=oss&amp;utm_campaign=uiux_promax_zh&amp;utm_content=pages_hero_56" target="_blank" rel="noopener">Opus 5.6 实测与 5 折体验</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">1. 选择场景与美学系统</h2>
+        <label for="domain">产品场景</label>
+        <select id="domain">
+          <option value="AI 开发者工具与技术文档站">AI 开发者工具与技术文档站</option>
+          <option value="金融数据与实时业务看板">金融数据与实时业务看板</option>
+          <option value="独立 SaaS 官网与高转化落地页">独立 SaaS 官网与高转化落地页</option>
+          <option value="Claude Opus 5.6 3D 交互产品展示页">Claude Opus 5.6 3D 交互产品展示页</option>
+          <option value="移动端效率微工具">移动端效率微工具</option>
+        </select>
+
+        <label for="style">视觉美学流派</label>
+        <select id="style">
+          <option value="editorial">暖纸编辑杂志风（Editorial Warm Paper）</option>
+          <option value="swiss">瑞士精密网格风（Swiss Precision Grid）</option>
+          <option value="obsidian">深海极客终端风（Obsidian Terminal）</option>
+          <option value="bento">现代 Bento 卡片系统（Tactile Bento）</option>
+        </select>
+
+        <label for="stack">前端技术栈</label>
+        <select id="stack">
+          <option value="单文件纯 HTML/CSS/JS（零构建、零 CDN）">单文件纯 HTML/CSS/JS（零构建）</option>
+          <option value="React + Tailwind CSS + TypeScript">React + Tailwind CSS + TypeScript</option>
+          <option value="Next.js App Router + shadcn/ui">Next.js App Router + shadcn/ui</option>
+          <option value="Three.js / WebGPU + 原生交互面板">Three.js / WebGPU + 原生交互面板</option>
+        </select>
+
+        <label>色板预览</label>
+        <div class="swatch-row" id="swatches"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="margin:0;font-size:16px;">2. 可直接复制的 Claude 5.6 提示词</h2>
+          <button class="btn primary" id="copyBtn" type="button">复制 Prompt</button>
+        </div>
+        <textarea id="out" readonly></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);">
+          <span id="toast"></span>
+          <a href="https://cchello.com/docs/claude-api-pricing-2026?utm_source=github_pages&amp;utm_medium=oss&amp;utm_campaign=uiux_promax_zh&amp;utm_content=pages_footer_pricing" target="_blank" rel="noopener">多轮改稿省 95% 缓存费 · 查看 5.6 按量方案 &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const PALETTES = {
+      editorial: { name:"暖纸编辑杂志风", colors:["#faf7f2","#1e1b18","#c2410c","#e6dfd3"], rule:"克制留白、强衬线/无衬线字级对比、禁用霓虹紫色渐变与多余发光阴影" },
+      swiss: { name:"瑞士精密网格风", colors:["#f8fafc","#0f172a","#0284c7","#cbd5e1"], rule:"12 列严格对齐、tabular-nums 等宽数据、清晰 1px 网格线与高可读对比度" },
+      obsidian: { name:"深海极客终端风", colors:["#0b101b","#131c2e","#38bdf8","#34d399"], rule:"深蓝灰低噪底色、等宽代码焦点块、语义化状态徽章与清晰焦点环" },
+      bento: { name:"现代 Bento 卡片系统", colors:["#f4f4f5","#18181b","#ea580c","#e4e4e7"], rule:"不对称主次卡片比例、每个卡片仅承接单一核心信息、移动端优雅降级为单列" }
+    };
+    function build() {
+      const domain = document.getElementById("domain").value;
+      const st = PALETTES[document.getElementById("style").value];
+      const stack = document.getElementById("stack").value;
+      document.getElementById("swatches").innerHTML = st.colors.map(c => `<div class="swatch" style="background:${c}" title="${c}"></div>`).join("");
+      document.getElementById("out").value =
+`请使用 ui-ux-pro-max 设计规则，为「${domain}」构建一个高完成度的真实可用界面：
+
+1. 视觉系统：采用「${st.name}」，主色板严格限定为 ${st.colors.join(" / ")}。
+2. 核心美学约束：${st.rule}。禁止生成空洞的占位文案、禁止无意义装饰动画。
+3. 技术实现：使用 ${stack}；必须同时适配桌面端（1440px）与移动端（375px）零横向溢出。
+4. 交互完整性：首屏 1 秒呈现核心功能与真实可操作状态，包含清晰的 hover/focus 反馈与一键复制结果。
+5. Claude 5.6 工程纪律：固定当前会话 output_config.effort，保持静态系统前缀稳定以复用 512-token Prompt Caching。`;
+    }
+    ["domain","style","stack"].forEach(id => document.getElementById(id).addEventListener("change", build));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("out").value);
+      document.getElementById("toast").textContent = "已复制！";
+    });
+    build();
+  </script>
+</body>
+</html>

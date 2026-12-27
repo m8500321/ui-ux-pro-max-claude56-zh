@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify LICENSE, skill manifest & Pages JS
+        run: |
+          test -f LICENSE
+          test -f skill.json
+          node -e "const fs=require('fs');const h=fs.readFileSync('docs/index.html','utf8');const m=h.match(/<script>([\s\S]*?)<\/script>/);if(!m)process.exit(1);new Function(m[1]);console.log('Pages JS OK');"
